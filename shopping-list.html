@@ -42,9 +42,13 @@
 
             // saving de text inside the input to a variable.
             const val = input.value;
-
+        
             // preventing the add item button to refresh the website.
             e.preventDefault();
+
+            if (input.value === ""){
+                return;
+            }
 
             // setting the input text to empty.
             input.value = "";
@@ -58,14 +62,23 @@
             span.textContent = val;
             butt.textContent = "Delete";
 
+            //adding functionality to the delete button.
+            butt.addEventListener('click',() => { 
+                cont.remove();
+            });
+
             // adding a li tag with the input value and a button inside the ul element on the html file.
             ul.appendChild(cont);
             cont.appendChild(span);
             cont.appendChild(butt);
 
-            
+            input.focus();
 
         });
+
+        //note that the delete button inside every li item is programmed inside the add item button.
+
+
     </script>
   </body>
 </html>
